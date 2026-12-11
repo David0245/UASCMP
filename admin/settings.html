@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | UASCMP</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">UA</div>
+            <div>
+                <h2>UASCMP</h2>
+                <span>Admin Portal</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span>♙</span> Students
+            </a>
+
+            <a href="teachers.html" class="nav-link">
+                <span>♟</span> Teachers & Staff
+            </a>
+
+            <a href="attendance.html" class="nav-link">
+                <span>✓</span> Attendance
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>▣</span> Academic Calendar
+            </a>
+
+            <a href="report-cards.html" class="nav-link">
+                <span>▤</span> Report Cards
+            </a>
+
+            <a href="fees.html" class="nav-link">
+                <span>₵</span> Fees & Payments
+            </a>
+
+            <a href="notice-board.html" class="nav-link">
+                <span>▧</span> Notice Board
+            </a>
+
+            <a href="settings.html" class="nav-link active">
+                <span>⚙</span> Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>DE IT SOLUTIONS</p>
+            <small>School Management System</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h3>Settings</h3>
+                    <p>Manage your school portal</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="admin-label">Administrator</span>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+                <div>
+                    <h2>System Settings</h2>
+                    <p>
+                        Configure school information, academic preferences,
+                        user accounts and portal appearance.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- SETTINGS NAVIGATION -->
+            <section class="dashboard-panel settings-navigation">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Settings Categories</h3>
+                        <p>Choose the area you want to manage.</p>
+                    </div>
+                </div>
+
+                <div class="settings-menu">
+
+                    <button class="settings-tab active" data-section="schoolSettings">
+                        School Information
+                    </button>
+
+                    <button class="settings-tab" data-section="academicSettings">
+                        Academic Settings
+                    </button>
+
+                    <button class="settings-tab" data-section="accountSettings">
+                        User Accounts
+                    </button>
+
+                    <button class="settings-tab" data-section="classSettings">
+                        Class Accounts
+                    </button>
+
+                    <button class="settings-tab" data-section="appearanceSettings">
+                        Appearance
+                    </button>
+
+                    <button class="settings-tab" data-section="systemSettings">
+                        System Preferences
+                    </button>
+
+                    <button class="settings-tab" data-section="backupSettings">
+                        Backup & Data
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- SCHOOL INFORMATION -->
+            <section class="dashboard-panel settings-section active"
+                     id="schoolSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>School Information</h3>
+                        <p>Manage your school's official details.</p>
+                    </div>
+                </div>
+
+                <form id="schoolSettingsForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>School Name</label>
+                            <input type="text" id="schoolName"
+                                   value="Unique Assurance School Complex">
+                        </div>
+
+                        <div class="form-group">
+                            <label>School Motto</label>
+                            <input type="text" id="schoolMotto"
+                                   placeholder="Enter school motto">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="schoolPhone"
+                                   placeholder="Enter school phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="schoolEmail"
+                                   placeholder="Enter school email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location / Address</label>
+                            <input type="text" id="schoolAddress"
+                                   placeholder="Enter school address">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="url" id="schoolWebsite"
+                                   placeholder="Enter school website">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>School Logo</label>
+                        <input type="file" id="schoolLogo"
+                               accept="image/*">
+                        <small>Upload your official school logo.</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Save School Information
+                        </button>
+                    </div>
+
+                    <p id="schoolSettingsFeedback"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ACADEMIC SETTINGS -->
+            <section class="dashboard-panel settings-section"
+                     id="academicSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Academic Settings</h3>
+                        <p>Configure the school's academic calendar.</p>
+                    </div>
+                </div>
+
+                <form id="academicSettingsForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Academic Year</label>
+                            <input type="text" id="settingsAcademicYear"
+                                   placeholder="e.g. 2026/2027">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Term</label>
+                            <select id="settingsAcademicTerm">
+                                <option value="">Select term</option>
+                                <option value="First Term">First Term</option>
+                                <option value="Second Term">Second Term</option>
+                                <option value="Third Term">Third Term</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Term Opening Date</label>
+                            <input type="date" id="termOpeningDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Term Closing Date</label>
+                            <input type="date" id="termClosingDate">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Save Academic Settings
+                        </button>
+                    </div>
+
+                    <p id="academicSettingsFeedback"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- USER ACCOUNTS -->
+            <section class="dashboard-panel settings-section"
+                     id="accountSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>User Accounts & Permissions</h3>
+                        <p>Manage access to the school management portal.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info">
+                    <strong>Administrator access</strong>
+                    <p>
+                        Administrator accounts should have controlled access
+                        to sensitive school information and system settings.
+                    </p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Default User Role</label>
+                        <select id="defaultUserRole">
+                            <option value="Teacher">Teacher</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Parent">Parent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Access</label>
+                        <select id="accountAccess">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="settings-note">
+                    Individual account creation, password resets and
+                    permission management will be connected to the secure
+                    user-management system.
+                </p>
+
+            </section>
+
+
+            <!-- CLASS ACCOUNTS -->
+            <section class="dashboard-panel settings-section"
+                     id="classSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Class Accounts</h3>
+                        <p>Manage login credentials assigned to classes.</p>
+                    </div>
+                </div>
+
+                <form id="classAccountForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Select Class</label>
+                            <select id="accountClass">
+                                <option value="">Select class</option>
+                                <option>Nursery 1</option>
+                                <option>Nursery 2</option>
+                                <option>KG 1</option>
+                                <option>KG 2</option>
+                                <option>Basic 1</option>
+                                <option>Basic 2</option>
+                                <option>Basic 3</option>
+                                <option>Basic 4</option>
+                                <option>Basic 5</option>
+                                <option>Basic 6</option>
+                                <option>Basic 7</option>
+                                <option>Basic 8</option>
+                                <option>Basic 9</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="classUsername"
+                                   placeholder="Enter class username">
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="classPassword"
+                                   placeholder="Enter new password">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="confirmClassPassword"
+                                   placeholder="Confirm new password">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Save Class Account
+                        </button>
+                    </div>
+
+                    <p id="classAccountFeedback"></p>
+
+                </form>
+
+                <div class="settings-note">
+                    Class usernames and passwords will require secure
+                    server-side storage and password encryption before
+                    being used for real logins.
+                </div>
+
+            </section>
+
+
+            <!-- APPEARANCE -->
+            <section class="dashboard-panel settings-section"
+                     id="appearanceSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Appearance & Customization</h3>
+                        <p>Personalize the look of the school portal.</p>
+                    </div>
+                </div>
+
+                <form id="appearanceSettingsForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Primary Theme</label>
+                            <select id="portalTheme">
+                                <option value="purple">Purple & White</option>
+                                <option value="blue">Blue & White</option>
+                                <option value="green">Green & White</option>
+                                <option value="maroon">Maroon & White</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Display Mode</label>
+                            <select id="displayMode">
+                                <option value="light">Light Mode</option>
+                                <option value="dark">Dark Mode</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Portal Display Name</label>
+                            <input type="text" id="portalDisplayName"
+                                   value="UASCMP">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sidebar Appearance</label>
+                            <select id="sidebarAppearance">
+                                <option value="expanded">Expanded</option>
+                                <option value="compact">Compact</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Save Appearance
+                        </button>
+                    </div>
+
+                    <p id="appearanceSettingsFeedback"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- SYSTEM PREFERENCES -->
+            <section class="dashboard-panel settings-section"
+                     id="systemSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>System Preferences</h3>
+                        <p>Control general portal behaviour.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Notifications</strong>
+                        <p>Enable system notifications.</p>
+                    </div>
+                    <input type="checkbox" id="enableNotifications" checked>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Automatic Session Timeout</strong>
+                        <p>Automatically sign out inactive users.</p>
+                    </div>
+                    <input type="checkbox" id="sessionTimeout" checked>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Offline Mode</strong>
+                        <p>Allow supported pages to work without internet.</p>
+                    </div>
+                    <input type="checkbox" id="offlineMode" checked>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Maintenance Mode</strong>
+                        <p>Restrict normal access during system maintenance.</p>
+                    </div>
+                    <input type="checkbox" id="maintenanceMode">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-primary"
+                            id="saveSystemSettings">
+                        Save Preferences
+                    </button>
+                </div>
+
+                <p id="systemSettingsFeedback"></p>
+
+            </section>
+
+
+            <!-- BACKUP -->
+            <section class="dashboard-panel settings-section"
+                     id="backupSettings">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Backup & Data Management</h3>
+                        <p>Manage the protection of school records.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info">
+                    <strong>Protect your school data</strong>
+                    <p>
+                        Regular backups help protect student records,
+                        attendance, financial information and academic results.
+                    </p>
+                </div>
+
+                <div class="backup-actions">
+
+                    <button type="button" class="btn-primary"
+                            id="exportSchoolData">
+                        Export School Data
+                    </button>
+
+                    <button type="button" class="btn-secondary"
+                            id="importSchoolData">
+                        Import Backup
+                    </button>
+
+                    <input type="file" id="backupFile"
+                           accept=".json" hidden>
+
+                </div>
+
+                <p id="backupFeedback"></p>
+
+                <p class="settings-note">
+                    Backup and restore functionality will be connected
+                    to the database and verified before live deployment.
+                </p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>
+                    © 2026 Unique Assurance School Complex.
+                    Powered by DE IT SOLUTIONS.
+                </p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

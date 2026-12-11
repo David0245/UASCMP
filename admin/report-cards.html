@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Cards | UASCMP</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">UA</div>
+                <div>
+                    <h2>UASCMP</h2>
+                    <small>School Management</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="students.html" class="nav-link">
+                    <span>♙</span> Students
+                </a>
+
+                <a href="teachers.html" class="nav-link">
+                    <span>♧</span> Teachers & Staff
+                </a>
+
+                <a href="attendance.html" class="nav-link">
+                    <span>◷</span> Attendance
+                </a>
+
+                <a href="calendar.html" class="nav-link">
+                    <span>▣</span> Academic Calendar
+                </a>
+
+                <a href="report-cards.html" class="nav-link active">
+                    <span>▤</span> Report Cards
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>₵</span> Fees & Payments
+                </a>
+
+                <a href="notice-board.html" class="nav-link">
+                    <span>▧</span> Notice Board
+                </a>
+            </nav>
+
+            <div class="sidebar-label">SYSTEM</div>
+
+            <nav class="sidebar-nav">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="../index.html" class="nav-link logout-link">
+                    <span>↪</span> Sign Out
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Report Cards</h1>
+                    <p>Manage student academic performance and reports.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="current-date" id="currentDate"></div>
+                    <button class="notification-button"
+                            aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+
+            </header>
+
+            <section class="dashboard-content">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+                    <div>
+                        <span class="banner-label">
+                            UNIQUE ASSURANCE SCHOOL COMPLEX
+                        </span>
+                        <h2>Student Academic Reports</h2>
+                        <p>
+                            Record assessment scores, calculate grades
+                            and generate student report cards.
+                        </p>
+                    </div>
+
+                    <div class="banner-mark">UA</div>
+                </div>
+
+                <!-- REPORT OVERVIEW -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Report Overview</h2>
+                        <p>Academic report summary</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple-icon">♙</div>
+                        <div class="stat-info">
+                            <p>Total Students</p>
+                            <h3 id="reportTotalStudents">0</h3>
+                            <small>Registered students</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue-icon">▤</div>
+                        <div class="stat-info">
+                            <p>Reports Recorded</p>
+                            <h3 id="reportsRecorded">0</h3>
+                            <small>Saved report cards</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green-icon">▣</div>
+                        <div class="stat-info">
+                            <p>Academic Year</p>
+                            <h3 id="reportAcademicYear">—</h3>
+                            <small>Current academic year</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange-icon">◷</div>
+                        <div class="stat-info">
+                            <p>Academic Term</p>
+                            <h3 id="reportAcademicTerm">—</h3>
+                            <small>Current school term</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- REPORT FORM -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Generate Student Report</h2>
+                        <p>Select a student and enter academic results</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Student Information</h2>
+                            <p>Choose the student and academic period</p>
+                        </div>
+                    </div>
+
+                    <form id="reportSelectionForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="reportClass">Class</label>
+                                <select id="reportClass" required>
+                                    <option value="">Select class</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportStudent">Student</label>
+                                <select id="reportStudent" required>
+                                    <option value="">Select student</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportYear">Academic Year</label>
+                                <input type="text" id="reportYear"
+                                       placeholder="e.g. 2026/2027" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reportTerm">Academic Term</label>
+                                <select id="reportTerm" required>
+                                    <option value="">Select term</option>
+                                    <option value="First Term">First Term</option>
+                                    <option value="Second Term">Second Term</option>
+                                    <option value="Third Term">Third Term</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div id="reportStudentInformation"></div>
+
+                    </form>
+
+                </section>
+
+                <!-- ACADEMIC RESULTS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Academic Performance</h2>
+                        <p>Enter continuous assessment and examination scores</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Subject Results</h2>
+                            <p>CA: 50% marks · Examination: 50% marks</p>
+                        </div>
+                    </div>
+
+                    <form id="academicResultsForm">
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>CA (50%)</th>
+                                        <th>Exam (50%)</th>
+                                        <th>Total (100%)</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="resultsTableBody">
+                                    <!-- Results generated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-heading">
+                            <div>
+                                <h2>Performance Summary</h2>
+                                <p>Automatically calculated results</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+
+                            <article class="stat-card">
+                                <div class="stat-info">
+                                    <p>Average Score</p>
+                                    <h3 id="reportAverage">0%</h3>
+                                </div>
+                            </article>
+
+                            <article class="stat-card">
+                                <div class="stat-info">
+                                    <p>Overall Grade</p>
+                                    <h3 id="reportOverallGrade">—</h3>
+                                </div>
+                            </article>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="teacherRemarks">Class Teacher's Remarks</label>
+                                <textarea id="teacherRemarks"
+                                          rows="3"
+                                          placeholder="Enter class teacher's remarks"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="headteacherRemarks">Headteacher's Remarks</label>
+                                <textarea id="headteacherRemarks"
+                                          rows="3"
+                                          placeholder="Enter headteacher's remarks"></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button"
+                                    class="btn-secondary"
+                                    id="printReportBtn">
+                                Print Report
+                            </button>
+
+                            <button type="submit"
+                                    class="btn-primary"
+                                    id="saveReportBtn">
+                                Save Report Card
+                            </button>
+
+                        </div>
+
+                        <div id="reportFeedback"></div>
+
+                    </form>
+
+                </section>
+
+                <!-- SAVED REPORTS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Saved Report Cards</h2>
+                        <p>View and print previously generated reports</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Report Records</h2>
+                            <p>Saved student academic reports</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Admission Number</th>
+                                    <th>Class</th>
+                                    <th>Academic Year</th>
+                                    <th>Term</th>
+                                    <th>Average</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="savedReportsBody">
+                                <tr>
+                                    <td colspan="7">No reports recorded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    UASCMP © 2026 · Developed by DE IT SOLUTIONS
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+
+</body>
+</html>

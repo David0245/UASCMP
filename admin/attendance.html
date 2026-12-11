@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management | UASCMP</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle">UA</div>
+      <div>
+        <h2>UASCMP</h2>
+        <small>School Management</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="students.html">Students</a>
+      <a href="teachers.html">Teachers & Staff</a>
+      <a href="attendance.html" class="active">Attendance</a>
+      <a href="calendar.html">Academic Calendar</a>
+      <a href="report-cards.html">Report Cards</a>
+      <a href="fees.html">Fees</a>
+      <a href="notice-board.html">Notice Board</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html">Sign Out</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+      <div>
+        <h2>Attendance Management</h2>
+        <p>Record and monitor daily student attendance.</p>
+      </div>
+    </header>
+
+    <!-- Attendance Summary -->
+    <section class="attendance-summary">
+      <div class="attendance-stat">
+        <span>Total Students</span>
+        <strong id="attendanceTotal">0</strong>
+      </div>
+
+      <div class="attendance-stat">
+        <span>Present</span>
+        <strong id="attendancePresent">0</strong>
+      </div>
+
+      <div class="attendance-stat">
+        <span>Absent</span>
+        <strong id="attendanceAbsent">0</strong>
+      </div>
+
+      <div class="attendance-stat">
+        <span>Late</span>
+        <strong id="attendanceLate">0</strong>
+      </div>
+    </section>
+
+    <!-- Attendance Selection -->
+    <section class="attendance-panel">
+      <div class="section-heading">
+        <div>
+          <h3>Take Student Attendance</h3>
+          <p>Select a class and date to record attendance.</p>
+        </div>
+      </div>
+
+      <div class="attendance-controls">
+
+        <div class="form-group">
+          <label for="attendanceDate">Attendance Date</label>
+          <input type="date" id="attendanceDate">
+        </div>
+
+        <div class="form-group">
+          <label for="attendanceClass">Select Class</label>
+          <select id="attendanceClass">
+            <option value="">Choose Class</option>
+            <option value="Nursery 1">Nursery 1</option>
+            <option value="Nursery 2">Nursery 2</option>
+            <option value="KG 1">KG 1</option>
+            <option value="KG 2">KG 2</option>
+            <option value="Basic 1">Basic 1</option>
+            <option value="Basic 2">Basic 2</option>
+            <option value="Basic 3">Basic 3</option>
+            <option value="Basic 4">Basic 4</option>
+            <option value="Basic 5">Basic 5</option>
+            <option value="Basic 6">Basic 6</option>
+            <option value="Basic 7">Basic 7</option>
+            <option value="Basic 8">Basic 8</option>
+            <option value="Basic 9">Basic 9</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" id="loadAttendanceBtn">
+          Load Students
+        </button>
+
+      </div>
+
+      <p id="attendanceMessage" class="attendance-message"
+         aria-live="polite"></p>
+
+      <!-- Attendance Table -->
+      <div class="attendance-table-wrapper">
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student</th>
+              <th>Admission Number</th>
+              <th>Attendance Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="attendanceTableBody">
+            <tr>
+              <td colspan="4" class="attendance-empty">
+                Select a date and class to load students.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="attendance-actions">
+        <button type="button" class="secondary-btn" id="markAllPresent">
+          Mark All Present
+        </button>
+
+        <button type="button" class="primary-btn" id="saveAttendanceBtn">
+          Save Attendance
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Attendance History -->
+    <section class="attendance-panel">
+      <div class="section-heading">
+        <div>
+          <h3>Attendance History</h3>
+          <p>Review previously recorded attendance.</p>
+        </div>
+      </div>
+
+      <div class="attendance-controls">
+        <div class="form-group">
+          <label for="historyDate">Filter by Date</label>
+          <input type="date" id="historyDate">
+        </div>
+
+        <div class="form-group">
+          <label for="historyClass">Filter by Class</label>
+          <select id="historyClass">
+            <option value="">All Classes</option>
+            <option value="Nursery 1">Nursery 1</option>
+            <option value="Nursery 2">Nursery 2</option>
+            <option value="KG 1">KG 1</option>
+            <option value="KG 2">KG 2</option>
+            <option value="Basic 1">Basic 1</option>
+            <option value="Basic 2">Basic 2</option>
+            <option value="Basic 3">Basic 3</option>
+            <option value="Basic 4">Basic 4</option>
+            <option value="Basic 5">Basic 5</option>
+            <option value="Basic 6">Basic 6</option>
+            <option value="Basic 7">Basic 7</option>
+            <option value="Basic 8">Basic 8</option>
+            <option value="Basic 9">Basic 9</option>
+          </select>
+        </div>
+
+        <button type="button" class="secondary-btn" id="filterHistoryBtn">
+          Filter History
+        </button>
+      </div>
+
+      <div class="attendance-table-wrapper">
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Class</th>
+              <th>Total</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Late</th>
+              <th>Excused</th>
+            </tr>
+          </thead>
+
+          <tbody id="attendanceHistoryBody">
+            <tr>
+              <td colspan="7" class="attendance-empty">
+                No attendance records available yet.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | UASCMP</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">UA</div>
+            <div>
+                <h2>UASCMP</h2>
+                <small>School Management</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="students.html" class="nav-link active"><span>♙</span> Students</a>
+            <a href="teachers.html" class="nav-link"><span>♧</span> Teachers & Staff</a>
+            <a href="attendance.html" class="nav-link"><span>◷</span> Attendance</a>
+            <a href="calendar.html" class="nav-link"><span>▣</span> Academic Calendar</a>
+            <a href="#" class="nav-link"><span>▤</span> Report Cards</a>
+            <a href="#" class="nav-link"><span>₵</span> Fees & Payments</a>
+            <a href="#" class="nav-link"><span>▧</span> Notice Board</a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link"><span>⚙</span> Settings</a>
+            <a href="../index.html" class="nav-link logout-link"><span>↪</span> Sign Out</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            <div class="page-heading">
+                <h1>Student Management</h1>
+                <p>Register, organise and manage student records.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="current-date" id="currentDate"></div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="student-page-heading">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>Manage the school's student population.</p>
+                </div>
+                <button class="primary-button" id="showRegistration">
+                    + Register Student
+                </button>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="stats-grid student-stats">
+                <article class="stat-card">
+                    <div class="stat-icon purple-icon">♙</div>
+                    <div class="stat-info">
+                        <p>Total Students</p>
+                        <h3 id="totalStudents">0</h3>
+                        <small>All registered records</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">✓</div>
+                    <div class="stat-info">
+                        <p>Active Students</p>
+                        <h3 id="activeStudents">0</h3>
+                        <small>Currently enrolled</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange-icon">↗</div>
+                    <div class="stat-info">
+                        <p>Withdrawn</p>
+                        <h3 id="withdrawnStudents">0</h3>
+                        <small>Historical records retained</small>
+                    </div>
+                </article>
+            </div>
+
+            <!-- REGISTRATION FORM -->
+            <section class="dashboard-panel registration-panel" id="registrationPanel" hidden>
+                <div class="panel-heading">
+                    <div>
+                        <h2>Register New Student</h2>
+                        <p>Enter the student's information below.</p>
+                    </div>
+                    <button type="button" class="close-form" id="closeRegistration">×</button>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="student-form-grid">
+
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input id="firstName" name="firstName" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="middleName">Middle Name</label>
+                            <input id="middleName" name="middleName" maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="surname">Surname *</label>
+                            <input id="surname" name="surname" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentAge">Age</label>
+                            <input id="studentAge" readonly placeholder="Calculated automatically">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentGender">Gender *</label>
+                            <select id="studentGender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentClass">Class *</label>
+                            <select id="studentClass" name="studentClass" required>
+                                <option value="">Select class</option>
+                                <option>Nursery 1</option>
+                                <option>Nursery 2</option>
+                                <option>KG 1</option>
+                                <option>KG 2</option>
+                                <option>Basic 1</option>
+                                <option>Basic 2</option>
+                                <option>Basic 3</option>
+                                <option>Basic 4</option>
+                                <option>Basic 5</option>
+                                <option>Basic 6</option>
+                                <option>Basic 7</option>
+                                <option>Basic 8</option>
+                                <option>Basic 9</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admissionDate">Admission Date *</label>
+                            <input type="date" id="admissionDate" name="admissionDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentName">Parent / Guardian Name *</label>
+                            <input id="parentName" name="parentName" required maxlength="120">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentPhone">Parent Contact *</label>
+                            <input type="tel" id="parentPhone" name="parentPhone"
+                                   placeholder="e.g. 0241234567" required maxlength="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parentEmail">Parent Email</label>
+                            <input type="email" id="parentEmail" name="parentEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="healthConditions">Health Conditions / Notes</label>
+                            <textarea id="healthConditions" name="healthConditions"
+                                      rows="3" maxlength="1000"
+                                      placeholder="Record relevant health information"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="photo-upload-area">
+                        <div>
+                            <strong>Student Photograph</strong>
+                            <p>Choose a clear passport-style photograph.</p>
+                        </div>
+
+                        <input type="file" id="studentPhoto"
+                               accept="image/jpeg,image/png,image/webp">
+
+                        <img id="photoPreview" alt="Student photograph preview" hidden>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="secondary-button" id="cancelRegistration">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-button">
+                            Save Student Record
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- STUDENT DIRECTORY -->
+            <section class="dashboard-panel directory-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Search and manage registered students.</p>
+                    </div>
+                </div>
+
+                <div class="directory-filters">
+                    <input type="search" id="studentSearch"
+                           placeholder="Search name, admission number or parent contact...">
+
+                    <select id="classFilter">
+                        <option value="">All Classes</option>
+                        <option>Nursery 1</option>
+                        <option>Nursery 2</option>
+                        <option>KG 1</option>
+                        <option>KG 2</option>
+                        <option>Basic 1</option>
+                        <option>Basic 2</option>
+                        <option>Basic 3</option>
+                        <option>Basic 4</option>
+                        <option>Basic 5</option>
+                        <option>Basic 6</option>
+                        <option>Basic 7</option>
+                        <option>Basic 8</option>
+                        <option>Basic 9</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Withdrawn">Withdrawn</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Admission No.</th>
+                                <th>Class</th>
+                                <th>Parent Contact</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="6" class="table-empty">
+                                    No student records found. Register your first student.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="directory-footer">
+                    <span id="recordCount">Showing 0 students</span>
+                    <button class="secondary-button" id="exportStudents">
+                        Export CSV
+                    </button>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                UASCMP © 2026 · Developed by DE IT SOLUTIONS
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

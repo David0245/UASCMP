@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Calendar | UASCMP</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-circle">UA</div>
+      <div>
+        <h2>UASCMP</h2>
+        <small>School Management</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="students.html">Students</a>
+      <a href="teachers.html">Teachers & Staff</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="calendar.html" class="active">Academic Calendar</a>
+      <a href="report-cards.html">Report Cards</a>
+      <a href="fees.html">Fees</a>
+      <a href="notice-board.html">Notice Board</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+
+        <div class="sidebar-footer">
+      <a href="../index.html">Sign Out</a>
+    </div>
+
+</aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+      <div>
+        <h2>Academic Calendar</h2>
+        <p>Manage school terms, events and important dates.</p>
+      </div>
+    </header>
+
+    <section class="calendar-summary">
+      <div class="calendar-stat">
+        <span>Total Events</span>
+        <strong id="totalEvents">0</strong>
+      </div>
+      <div class="calendar-stat">
+        <span>Upcoming Events</span>
+        <strong id="upcomingEvents">0</strong>
+      </div>
+      <div class="calendar-stat">
+        <span>Past Events</span>
+        <strong id="pastEvents">0</strong>
+      </div>
+    </section>
+
+    <section class="calendar-settings-panel">
+      <div class="section-heading">
+        <div>
+          <h3>Academic Year & Term</h3>
+          <p>Set the academic period currently being planned.</p>
+        </div>
+      </div>
+
+      <div class="calendar-period-grid">
+        <div class="form-group">
+          <label for="academicYear">Academic Year</label>
+          <input type="text" id="academicYear" placeholder="e.g. 2026/2027">
+        </div>
+
+        <div class="form-group">
+          <label for="academicTerm">Current Term</label>
+          <select id="academicTerm">
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" id="savePeriodBtn">
+          Save Academic Period
+        </button>
+      </div>
+      <p class="calendar-feedback" id="periodFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="calendar-events-panel">
+      <div class="section-heading">
+        <div>
+          <h3>School Events</h3>
+          <p>Create and manage important school activities.</p>
+        </div>
+        <button type="button" class="primary-btn" id="showEventForm">
+          + Add New Event
+        </button>
+      </div>
+
+      <form id="eventForm" class="event-form" hidden>
+        <h3 id="eventFormTitle">Add School Event</h3>
+
+        <input type="hidden" id="eventId">
+
+        <div class="calendar-form-grid">
+          <div class="form-group">
+            <label for="eventTitle">Event Title *</label>
+            <input type="text" id="eventTitle" required
+              placeholder="e.g. First Term Examination">
+          </div>
+
+          <div class="form-group">
+            <label for="eventCategory">Event Category *</label>
+            <select id="eventCategory" required>
+              <option value="">Select category</option>
+              <option value="Term Opening">Term Opening</option>
+              <option value="Term Closing">Term Closing</option>
+              <option value="Examination">Examination</option>
+              <option value="PTA Meeting">PTA Meeting</option>
+              <option value="Vacation">Vacation</option>
+              <option value="Sports">Sports</option>
+              <option value="Church Service">Church Service</option>
+              <option value="Public Holiday">Public Holiday</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventStart">Start Date *</label>
+            <input type="date" id="eventStart" required>
+          </div>
+
+          <div class="form-group">
+            <label for="eventEnd">End Date *</label>
+            <input type="date" id="eventEnd" required>
+          </div>
+
+          <div class="form-group">
+            <label for="eventAudience">Who Should See This Event?</label>
+            <select id="eventAudience">
+              <option value="Everyone">Everyone</option>
+              <option value="Staff">All Staff</option>
+              <option value="Teachers">Teachers</option>
+              <option value="Parents">Parents</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDescription">Description</label>
+            <textarea id="eventDescription" rows="3"
+              placeholder="Add additional information about this event..."></textarea>
+          </div>
+        </div>
+
+        <div class="event-form-actions">
+          <button type="submit" class="primary-btn" id="saveEventBtn">
+            Save Event
+          </button>
+          <button type="button" class="secondary-btn" id="cancelEventBtn">
+            Cancel
+          </button>
+        </div>
+        <p class="calendar-feedback" id="eventFeedback" aria-live="polite"></p>
+      </form>
+
+      <div class="calendar-filter-row">
+        <input type="search" id="eventSearch" placeholder="Search events...">
+
+        <select id="eventFilter">
+          <option value="All">All Events</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="Past">Past</option>
+        </select>
+
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Term Opening">Term Opening</option>
+          <option value="Term Closing">Term Closing</option>
+          <option value="Examination">Examination</option>
+          <option value="PTA Meeting">PTA Meeting</option>
+          <option value="Vacation">Vacation</option>
+          <option value="Sports">Sports</option>
+          <option value="Church Service">Church Service</option>
+          <option value="Public Holiday">Public Holiday</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="eventsList" class="events-list">
+        <p class="empty-calendar">No events have been added yet.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

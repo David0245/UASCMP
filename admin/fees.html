@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fees & Payments | UASCMP</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">UA</div>
+                <div>
+                    <h2>UASCMP</h2>
+                    <small>School Management</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="students.html" class="nav-link">
+                    <span>♙</span> Students
+                </a>
+
+                <a href="teachers.html" class="nav-link">
+                    <span>♧</span> Teachers & Staff
+                </a>
+
+                <a href="attendance.html" class="nav-link">
+                    <span>◷</span> Attendance
+                </a>
+
+                <a href="calendar.html" class="nav-link">
+                    <span>▣</span> Academic Calendar
+                </a>
+
+                <a href="report-cards.html" class="nav-link">
+                    <span>▤</span> Report Cards
+                </a>
+
+                <a href="fees.html" class="nav-link active">
+                    <span>₵</span> Fees & Payments
+                </a>
+
+                <a href="notice-board.html" class="nav-link">
+                    <span>▧</span> Notice Board
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">SYSTEM</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="settings.html" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="../index.html" class="nav-link logout-link">
+                    <span>↪</span> Sign Out
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Fees & Payments</h1>
+                    <p>Manage school fees and student payments.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="current-date" id="currentDate"></div>
+
+                    <button class="notification-button"
+                            aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+
+            </header>
+
+            <section class="dashboard-content">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+                    <div>
+                        <span class="banner-label">
+                            UNIQUE ASSURANCE SCHOOL COMPLEX
+                        </span>
+
+                        <h2>School Fees Management</h2>
+
+                        <p>
+                            Record student payments, monitor outstanding
+                            fees and manage school accounts.
+                        </p>
+                    </div>
+
+                    <div class="banner-mark">UA</div>
+                </div>
+
+                <!-- FINANCIAL OVERVIEW -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Financial Overview</h2>
+                        <p>Summary of school fee collections</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple-icon">₵</div>
+
+                        <div class="stat-info">
+                            <p>Total Collected</p>
+                            <h3 id="totalFeesCollected">GH₵ 0.00</h3>
+                            <small>Recorded payments</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue-icon">▤</div>
+
+                        <div class="stat-info">
+                            <p>Outstanding Fees</p>
+                            <h3 id="outstandingFees">GH₵ 0.00</h3>
+                            <small>Unpaid balances</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green-icon">✓</div>
+
+                        <div class="stat-info">
+                            <p>Payments Today</p>
+                            <h3 id="paymentsToday">0</h3>
+                            <small>Transactions recorded today</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange-icon">♙</div>
+
+                        <div class="stat-info">
+                            <p>Students With Balances</p>
+                            <h3 id="studentsWithBalances">0</h3>
+                            <small>Students owing fees</small>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- RECORD PAYMENT -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Record Payment</h2>
+                        <p>Enter student payment information</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Payment Information</h2>
+                            <p>Complete the details below to record a payment</p>
+                        </div>
+                    </div>
+
+                    <form id="feePaymentForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="feeStudentClass">Class</label>
+
+                                <select id="feeStudentClass" required>
+                                    <option value="">Select class</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeStudent">Student</label>
+
+                                <select id="feeStudent" required>
+                                    <option value="">Select student</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeAcademicYear">Academic Year</label>
+
+                                <input type="text"
+                                       id="feeAcademicYear"
+                                       placeholder="e.g. 2026/2027"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeAcademicTerm">Academic Term</label>
+
+                                <select id="feeAcademicTerm" required>
+                                    <option value="">Select term</option>
+                                    <option value="First Term">First Term</option>
+                                    <option value="Second Term">Second Term</option>
+                                    <option value="Third Term">Third Term</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeType">Fee Type</label>
+
+                                <select id="feeType" required>
+                                    <option value="">Select fee type</option>
+                                    <option value="Tuition Fees">Tuition Fees</option>
+                                    <option value="Development Levy">Development Levy</option>
+                                    <option value="Examination Fees">Examination Fees</option>
+                                    <option value="ICT Fees">ICT Fees</option>
+                                    <option value="Other Fees">Other Fees</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeAmountDue">Total Amount Due (GH₵)</label>
+
+                                <input type="number"
+                                       id="feeAmountDue"
+                                       min="0"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeAmountPaid">Amount Paid (GH₵)</label>
+
+                                <input type="number"
+                                       id="feeAmountPaid"
+                                       min="0"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feePaymentMethod">Payment Method</label>
+
+                                <select id="feePaymentMethod" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Mobile Money">Mobile Money</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feePaymentDate">Payment Date</label>
+
+                                <input type="date"
+                                       id="feePaymentDate"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feeReference">Transaction Reference</label>
+
+                                <input type="text"
+                                       id="feeReference"
+                                       placeholder="Optional reference">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feePaymentNotes">Additional Notes</label>
+
+                            <textarea id="feePaymentNotes"
+                                      rows="3"
+                                      placeholder="Enter any additional payment information"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="reset" class="btn-secondary">
+                                Clear Form
+                            </button>
+
+                            <button type="submit"
+                                    class="btn-primary"
+                                    id="saveFeePaymentBtn">
+                                Record Payment
+                            </button>
+
+                        </div>
+
+                        <div id="feePaymentFeedback"></div>
+
+                    </form>
+
+                </section>
+
+                <!-- PAYMENT RECORDS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Payment Records</h2>
+                        <p>View previously recorded student payments</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Transactions</h2>
+                            <p>School fee payment history</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Receipt No.</th>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Fee Type</th>
+                                    <th>Amount Paid</th>
+                                    <th>Payment Date</th>
+                                    <th>Method</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feePaymentsTableBody">
+                                <tr>
+                                    <td colspan="8">
+                                        No payment records available.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- OUTSTANDING BALANCES -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Outstanding Balances</h2>
+                        <p>Students with unpaid school fees</p>
+                    </div>
+                </div>
+
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Fee Balances</h2>
+                            <p>Track outstanding student payments</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Admission Number</th>
+                                    <th>Class</th>
+                                    <th>Total Due</th>
+                                    <th>Total Paid</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feeBalancesTableBody">
+                                <tr>
+                                    <td colspan="6">
+                                        No outstanding balances available.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    UASCMP © 2026 · Developed by DE IT SOLUTIONS
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+
+</body>
+</html>

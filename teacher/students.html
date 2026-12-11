@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Students | UASCMP</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">UA</div>
+                <div>
+                    <h2>UASCMP</h2>
+                    <small>School Management</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="students.html" class="nav-link active">
+                    <span>♙</span> My Students
+                </a>
+
+                <a href="attendance.html" class="nav-link">
+                    <span>◷</span> Student Attendance
+                </a>
+
+                <a href="grades.html" class="nav-link">
+                    <span>▤</span> Enter Results
+                </a>
+
+                <a href="report-cards.html" class="nav-link">
+                    <span>▧</span> Report Cards
+                </a>
+
+                <a href="timetable.html" class="nav-link">
+                    <span>▣</span> My Timetable
+                </a>
+
+                <a href="notice-board.html" class="nav-link">
+                    <span>♧</span> Notice Board
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">ACCOUNT</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="profile.html" class="nav-link">
+                    <span>♙</span> My Profile
+                </a>
+
+                <a href="index.html" class="nav-link logout-link" id="teacherLogout">
+                    <span>↪</span> Sign Out
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user-avatar">TC</div>
+                <div>
+                    <strong id="teacherSidebarName">Teacher</strong>
+                    <small>Teaching Staff</small>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>My Students</h1>
+                    <p>View and manage your assigned students.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="current-date" id="teacherCurrentDate"></div>
+
+                    <button class="notification-button"
+                            aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <!-- PAGE INTRODUCTION -->
+                <div class="welcome-banner">
+
+                    <div>
+                        <span class="banner-label">
+                            UNIQUE ASSURANCE SCHOOL COMPLEX
+                        </span>
+
+                        <h2>Student Directory 👋</h2>
+
+                        <p>
+                            Access the records of students assigned to your classes.
+                        </p>
+                    </div>
+
+                    <div class="banner-mark">UA</div>
+
+                </div>
+
+
+                <!-- STUDENT STATISTICS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Overview</h2>
+                        <p>A summary of your assigned students</p>
+                    </div>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple-icon">♙</div>
+
+                        <div class="stat-info">
+                            <p>Total Students</p>
+                            <h3 id="myTotalStudents">0</h3>
+                            <small>Assigned students</small>
+                        </div>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-icon green-icon">✓</div>
+
+                        <div class="stat-info">
+                            <p>Active Students</p>
+                            <h3 id="myActiveStudents">0</h3>
+                            <small>Currently enrolled</small>
+                        </div>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue-icon">▣</div>
+
+                        <div class="stat-info">
+                            <p>My Classes</p>
+                            <h3 id="myStudentClasses">0</h3>
+                            <small>Assigned class groups</small>
+                        </div>
+                    </article>
+
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange-icon">◷</div>
+
+                        <div class="stat-info">
+                            <p>Inactive Students</p>
+                            <h3 id="myInactiveStudents">0</h3>
+                            <small>Inactive records</small>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- STUDENT DIRECTORY -->
+                <section class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>My Student Directory</h2>
+                            <p>Students registered under your assigned classes</p>
+                        </div>
+                    </div>
+
+
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="student-filters">
+
+                        <input
+                            type="search"
+                            id="studentSearch"
+                            placeholder="Search by student name or admission number..."
+                            aria-label="Search students"
+                        >
+
+                        <select id="studentClassFilter" aria-label="Filter by class">
+                            <option value="">All My Classes</option>
+                        </select>
+
+                        <select id="studentStatusFilter" aria-label="Filter by status">
+                            <option value="">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- STUDENT TABLE -->
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Admission No.</th>
+                                    <th>Student Name</th>
+                                    <th>Class</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="myStudentsTableBody">
+
+                                <tr>
+                                    <td colspan="5">
+                                        Student records will appear here.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="studentDirectoryFeedback"></div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    UASCMP © 2026 · Developed by DE IT SOLUTIONS
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="../assets/js/app.js"></script>
+
+</body>
+</html>

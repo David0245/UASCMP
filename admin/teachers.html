@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers & Staff | UASCMP</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">UA</div>
+            <div><h2>UASCMP</h2><small>School Management</small></div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="students.html" class="nav-link"><span>♙</span> Students</a>
+            <a href="teachers.html" class="nav-link active"><span>♧</span> Teachers & Staff</a>
+            <a href="attendance.html" class="nav-link"><span>◷</span> Attendance</a>
+            <a href="calendar.html" class="nav-link"><span>▣</span> Academic Calendar</a>
+            <a href="#" class="nav-link"><span>▤</span> Report Cards</a>
+            <a href="#" class="nav-link"><span>₵</span> Fees & Payments</a>
+            <a href="#" class="nav-link"><span>▧</span> Notice Board</a>
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+        <nav class="sidebar-nav">
+            <a href="settings.html" class="nav-link"><span>⚙</span> Settings</a>
+            <a href="../index.html" class="nav-link logout-link"><span>↪</span> Sign Out</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-avatar">AD</div>
+            <div><strong>Administrator</strong><small>System Admin</small></div>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            <div class="page-heading">
+                <h1>Teachers & Staff</h1>
+                <p>Manage school employees and teaching assignments.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="current-date" id="currentDate"></div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="student-page-heading">
+                <div>
+                    <h2>Staff Directory</h2>
+                    <p>Register employees and manage their details.</p>
+                </div>
+                <button class="primary-button" id="showStaffForm">+ Add Staff Member</button>
+            </div>
+
+            <div class="stats-grid staff-stats">
+                <article class="stat-card">
+                    <div class="stat-icon purple-icon">♧</div>
+                    <div class="stat-info">
+                        <p>Total Staff</p><h3 id="totalStaff">0</h3>
+                        <small>All staff records</small>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon">♙</div>
+                    <div class="stat-info">
+                        <p>Teaching Staff</p><h3 id="teachingStaff">0</h3>
+                        <small>Active teachers</small>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">✓</div>
+                    <div class="stat-info">
+                        <p>Non-Teaching Staff</p><h3 id="nonTeachingStaff">0</h3>
+                        <small>Support and administration</small>
+                    </div>
+                </article>
+            </div>
+
+            <!-- STAFF REGISTRATION -->
+            <section class="dashboard-panel staff-form-panel" id="staffFormPanel" hidden>
+                <div class="panel-heading">
+                    <div>
+                        <h2>Register Staff Member</h2>
+                        <p>Enter employee information and assignments.</p>
+                    </div>
+                    <button class="close-form" type="button" id="closeStaffForm">×</button>
+                </div>
+
+                <form id="staffForm">
+
+                    <div class="student-form-grid">
+
+                        <div class="form-group">
+                            <label for="staffFirstName">First Name *</label>
+                            <input id="staffFirstName" name="firstName" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffSurname">Surname *</label>
+                            <input id="staffSurname" name="surname" required maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffEmail">Email Address</label>
+                            <input type="email" id="staffEmail" name="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffPhone">Phone Number *</label>
+                            <input type="tel" id="staffPhone" name="phone" required maxlength="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffType">Staff Category *</label>
+                            <select id="staffType" name="staffType" required>
+                                <option value="">Select category</option>
+                                <option value="Teaching">Teaching Staff</option>
+                                <option value="Non-Teaching">Non-Teaching Staff</option>
+                                <option value="School Authority">School Authority</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffPosition">Position *</label>
+                            <input id="staffPosition" name="position"
+                                   placeholder="e.g. Class Teacher, Bursar" required maxlength="80">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffClass">Assigned Class</label>
+                            <select id="staffClass" name="assignedClass">
+                                <option value="">Not applicable / Not assigned</option>
+                                <option>Nursery 1</option>
+                                <option>Nursery 2</option>
+                                <option>KG 1</option>
+                                <option>KG 2</option>
+                                <option>Basic 1</option>
+                                <option>Basic 2</option>
+                                <option>Basic 3</option>
+                                <option>Basic 4</option>
+                                <option>Basic 5</option>
+                                <option>Basic 6</option>
+                                <option>Basic 7</option>
+                                <option>Basic 8</option>
+                                <option>Basic 9</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffStartDate">Employment Start Date</label>
+                            <input type="date" id="staffStartDate" name="startDate">
+                        </div>
+
+                    </div>
+
+                    <div class="staff-upload-grid">
+                        <div class="photo-upload-area">
+                            <div>
+                                <strong>Staff Photograph</strong>
+                                <p>JPG, PNG or WebP. Maximum 500 KB.</p>
+                            </div>
+                            <input type="file" id="staffPhoto"
+                                   accept="image/jpeg,image/png,image/webp">
+                            <img id="staffPhotoPreview" alt="Staff photograph" hidden>
+                        </div>
+
+                        <div class="photo-upload-area">
+                            <div>
+                                <strong>Teacher Signature</strong>
+                                <p>Upload a clear signature image. Teaching staff only.</p>
+                            </div>
+                            <input type="file" id="staffSignature"
+                                   accept="image/jpeg,image/png,image/webp">
+                            <img id="signaturePreview" alt="Signature preview" hidden>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="secondary-button" id="cancelStaffForm">Cancel</button>
+                        <button type="submit" class="primary-button">Save Staff Record</button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- STAFF DIRECTORY -->
+            <section class="dashboard-panel directory-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Staff Directory</h2>
+                        <p>Search employees and review their assignments.</p>
+                    </div>
+                </div>
+
+                <div class="directory-filters staff-filters">
+                    <input type="search" id="staffSearch" placeholder="Search name, staff ID or phone...">
+
+                    <select id="staffTypeFilter">
+                        <option value="">All Categories</option>
+                        <option value="Teaching">Teaching Staff</option>
+                        <option value="Non-Teaching">Non-Teaching Staff</option>
+                        <option value="School Authority">School Authority</option>
+                    </select>
+
+                    <select id="staffStatusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Staff Member</th>
+                                <th>Staff ID</th>
+                                <th>Position</th>
+                                <th>Category</th>
+                                <th>Assigned Class</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffTableBody">
+                            <tr><td colspan="7" class="table-empty">No staff records found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="directory-footer">
+                    <span id="staffRecordCount">Showing 0 staff members</span>
+                    <button class="secondary-button" id="exportStaff">Export CSV</button>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                UASCMP © 2026 · Developed by DE IT SOLUTIONS
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
